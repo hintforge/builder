@@ -263,6 +263,88 @@ def test_legacy_pointer_refused(tmp):
     _refused_unchanged(tmp, text, archive="# Harness changelog archive\n\n")
 
 
+LEGACY = "Older entries: see [archive/harness_changelog.md](archive/harness_changelog.md)."
+
+
+def test_legacy_link_pointer_migrates_with_move(tmp):
+    # shape of a guide whose pointer is the old link form and whose archive already exists
+    es = [entry(n) for n in (6, 5, 4, 3)]
+    old = [entry(2), entry(1)]
+    archive = "# Harness changelog archive\n\n" + "".join(old)
+    text = checkpoint(es) + LEGACY + "\n\n" + "## Next step\nGo.\n"
+    setup(tmp, text, archive)
+    assert run(tmp) == 0
+    cp = rd(tmp, "CHECKPOINT.md").decode()
+    assert cp == checkpoint(es[:3], pointer=True, tail="\n", after="## Next step\nGo.\n")
+    assert cp.count("Older entries:") == 1 and "see [" not in cp
+    assert cp.split("## Next step")[0].rstrip("\n").splitlines()[-1] == POINTER
+    ar = rd(tmp, "archive", "harness_changelog.md").decode()
+    assert ar == "# Harness changelog archive\n\n" + es[3] + "".join(old)
+    for e in es + old:
+        assert (cp + ar).count(e) == 1
+
+
+def test_legacy_link_pointer_with_nothing_to_move_is_rewritten(tmp):
+    es = [entry(n) for n in (3, 2, 1)]
+    archive = "# Harness changelog archive\n\n" + entry(0)
+    setup(tmp, checkpoint(es) + LEGACY + "\n", archive)
+    assert run(tmp) == 0
+    assert rd(tmp, "CHECKPOINT.md").decode() == checkpoint(es, pointer=True)
+    assert rd(tmp, "archive", "harness_changelog.md") == archive.encode()
+
+
+@pytest.mark.parametrize("line", [
+    "Older entries: see [archive/harness_changelog.md](archive/harness_changelog.md)",
+    "Older entries: see [archive/harness_changelog.md](archive/harness_changelog.md).  \t",
+    "Older entries: see [archive/harness_changelog.md](archive/harness_changelog.md) ",
+])
+def test_legacy_link_pointer_period_and_whitespace_variants(tmp, line):
+    es = [entry(n) for n in (3, 2, 1)]
+    setup(tmp, checkpoint(es) + line + "\n", "# Harness changelog archive\n\n")
+    assert run(tmp) == 0
+    assert rd(tmp, "CHECKPOINT.md").decode() == checkpoint(es, pointer=True)
+
+
+def test_legacy_link_pointer_crlf(tmp):
+    es = [entry(n, eol="\r\n") for n in (5, 4, 3, 2, 1)]
+    text = checkpoint(es[:4], eol="\r\n") + LEGACY + "\r\n\r\n## Next step\r\nGo.\r\n"
+    setup(tmp, text, "# Harness changelog archive\r\n\r\n" + es[4])
+    assert run(tmp) == 0
+    cp = rd(tmp, "CHECKPOINT.md")
+    assert cp.count(b"\r\n") == cp.count(b"\n")
+    assert POINTER.encode() + b"\r\n" in cp and cp.count(b"Older entries:") == 1
+
+
+def test_legacy_link_pointer_with_extra_prose_refused(tmp):
+    # shape: the link, then more text on the same line
+    es = [entry(n) for n in (5, 4, 3, 2, 1)]
+    line = LEGACY[:-1] + " -- including **v51-v53, three entries from a parallel branch** (renumbered on merge)."
+    _refused_unchanged(tmp, checkpoint(es) + line + "\n", archive="# Harness changelog archive\n\n")
+
+
+def test_pointer_naming_a_different_archive_file_refused(tmp):
+    es = [entry(n) for n in (5, 4, 3, 2, 1)]
+    line = "Older entries: see [archive/harness_changelog_archive.md](archive/harness_changelog_archive.md)"
+    _refused_unchanged(tmp, checkpoint(es) + line + "\n", archive="# Harness changelog archive\n\n")
+
+
+@pytest.mark.parametrize("line", [
+    "Older entries: see [the archive](archive/harness_changelog.md).",
+    "Older entries: see [archive/harness_changelog.md](archive/other.md).",
+    "Older entries: see [archive/harness_changelog.md](archive/harness_changelog.md)..",
+    "Older entries: see [archive/harness_changelog.md](archive/harness_changelog.md);",
+    "Older entries: see archive/harness_changelog.md",
+])
+def test_other_link_shapes_refused(tmp, line):
+    es = [entry(n) for n in (3, 2, 1)]
+    _refused_unchanged(tmp, checkpoint(es) + line + "\n", archive="# Harness changelog archive\n\n")
+
+
+def test_legacy_link_pointer_without_archive_still_refused(tmp):
+    es = [entry(n) for n in (3, 2, 1)]
+    _refused_unchanged(tmp, checkpoint(es) + LEGACY + "\n")
+
+
 def _fail_second_write(monkeypatch):
     real = cm.write_atomic
 

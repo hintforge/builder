@@ -4,6 +4,11 @@ All notable, user-visible changes to the hintforge builder land here.
 
 ## Unreleased
 
+### Changelog move script accepts the old link-form pointer (v132, 2026-12-07)
+
+- **`tools/changelog_move.py`:** a guide whose last changelog line is the older link form, `Older entries: see [archive/harness_changelog.md](archive/harness_changelog.md).` (optional final period, optional trailing spaces), is now treated as the same pointer and rewritten to `Older entries: archive/harness_changelog.md`. Any other text on that line, another link text or target, or another archive file is still refused with nothing written. Tests added.
+- **Existing corpora:** no format change and no migration step.
+
 ### Boss tiers: a narrator or ally who becomes the boss (v131, 2026-11-24)
 
 - **`templates/warning_tiers.md`** and **`ingestion.md`** step 2: the met-first order rule now also covers a boss the player first meets as a non-hostile character (a narrator, guide or ally). Before the turn their name takes no boss tier; any line saying they become the boss, or describing the fight, takes the boss tiers, headings included.

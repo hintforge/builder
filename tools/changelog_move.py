@@ -18,6 +18,11 @@ What it does:
     with `# Harness changelog archive` and a blank line when absent).
   - Leaves exactly one `Older entries: archive/harness_changelog.md` line as the section's last line
     once an archive exists. With no archive and nothing to move, it adds none.
+  - Accepts one legacy pointer form as the same pointer and rewrites it to the canonical line:
+    `Older entries: see [archive/harness_changelog.md](archive/harness_changelog.md)` with an optional
+    final period and optional trailing spaces or tabs (the line is replaced whole: it is written with the
+    file's line ending and the trailing spaces go with it). Anything else on that line (extra prose, another link text or target, another
+    archive file) is refused with nothing written, as is a pointer with no archive file behind it.
   - Works on raw bytes: line endings, encoding and every entry's bytes are preserved, and no other
     section is touched.
   - Verifies before writing that every entry appears exactly once across the two outputs, and that
@@ -68,6 +73,18 @@ def _is_older(line):
 
 def _strip_eol(line):
     return line.rstrip(b"\r\n")
+
+
+# The one legacy pointer form accepted as the canonical pointer: link text and target both exactly
+# archive/harness_changelog.md, an optional final period, optional trailing spaces or tabs, nothing else.
+_LEGACY_POINTER = re.compile(
+    rb"Older entries: see \[archive/harness_changelog\.md\]\(archive/harness_changelog\.md\)\.?[ \t]*\Z")
+
+
+def _is_pointer(line):
+    """True for the canonical pointer line or the accepted legacy link form (EOL ignored)."""
+    body = _strip_eol(line)
+    return body == POINTER or _LEGACY_POINTER.match(body) is not None
 
 
 def parse_entries(lines):
@@ -223,9 +240,10 @@ def plan(guide, reverse_flag):
         raise Refuse(UNKNOWN_ORDER)
     if not entries:
         raise Refuse("the changelog section holds no `### ` entries")
-    if older and any(_strip_eol(x) != POINTER for x in older):
+    if older and not all(_is_pointer(x) for x in older):
         raise Refuse("an `Older entries:` line names a target other than archive/harness_changelog.md "
-                     "(a legacy archive); migrate it by hand per doctor.md Branch A step 7, then rerun")
+                     "or carries extra text (a legacy archive); migrate it by hand per doctor.md Branch A "
+                     "step 7, then rerun")
     if any(not e.endswith((b"\n", b"\r")) for e in entries[1:]) or \
             (entries and not entries[-1].endswith((b"\n", b"\r")) and (older or tail or rest or reversed_now)):
         raise Refuse("an entry ends mid-line; not touching it")
@@ -240,6 +258,7 @@ def plan(guide, reverse_flag):
         raise Refuse("CHECKPOINT.md has an `Older entries:` line but archive/harness_changelog.md does not "
                      "exist; fix the pointer or restore the archive first")
 
+    # A lone canonical line is kept byte for byte; a legacy link form (or several lines) is written anew.
     reuse = older[0] if (len(older) == 1 and _strip_eol(older[0]) == POINTER) else None
 
     def render(k):
