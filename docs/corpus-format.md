@@ -37,7 +37,6 @@ A directory is a Hintforge corpus if and only if it contains the three always-pr
 
 - **Limit:** `CHECKPOINT.md` stays at or under **24,000 bytes**. Measure bytes (the file size), not lines: one changelog line can run past a thousand characters.
 - **What stays:** `## Harness changelog` lists entries newest first and keeps the **newest 3**. Once the archive file exists, one line follows them: `Older entries: archive/harness_changelog.md`; a guide with no archive yet has no such line. An entry is a `### ` heading and everything under it up to the next `### ` or `## ` heading or the `Older entries:` line, which belongs to no entry.
-- **Entry size:** a procedure writes its new entry at no more than **4,000 bytes**. Detail beyond that (full receipts, per-file lists, sweep counts) goes in a `### <same heading> (detail)` entry it puts at the top of the archive at the same time, and the CHECKPOINT entry ends with a line pointing to it.
 - **Where the rest goes:** `archive/harness_changelog.md` holds every older entry, newest first, text unchanged, under a first line `# Harness changelog archive`. It is working state like CHECKPOINT: not part of the universal core (a corpus is valid without it), it survives regeneration, and it is kept private or published exactly as CHECKPOINT is. The reader does not read it at session start; open it only when a question or a procedure needs an older entry.
 - **The changelog move.** A procedure writes its new entry at the top of the section first, then runs the move. `tools/changelog_move.py` performs the move byte-exactly and is the preferred way (`python tools/changelog_move.py <guide-dir> [--dry-run] [--reverse-if-oldest-first]`). Every procedure that writes a changelog entry runs this right after writing it:
   1. If the section holds more than 3 entries, or the file is over the limit, take its oldest entry, whole and unchanged (never the `Older entries:` line).
@@ -46,7 +45,7 @@ A directory is a Hintforge corpus if and only if it contains the three always-pr
   4. Repeat until 3 entries remain and the file is within the limit, but always keep the newest entry.
   5. Re-read both files: every moved entry appears once in the archive and no longer in CHECKPOINT.
 
-  If the file is still over the limit with one entry left and that entry is within the entry size, the excess is play state: say so in the recap and leave those sections to the reader. If that entry is over the entry size, split it as the entry-size rule says first.
+  If the file is still over the limit with one entry left, the excess is play state: say so in the recap and leave those sections to the reader.
 - **The move's scope.** It edits only the `## Harness changelog` section and the archive file. It is allowed where a rule otherwise keeps a procedure out of CHECKPOINT (the regeneration preservation lists in [`../instantiation.md`](../instantiation.md), [`../ingestion.md`](../ingestion.md) and [`../doctor.md`](../doctor.md)), and it never rewrites, shortens or merges an entry or touches another section.
 
 **Optional host shims (not required, not part of the universal core).** A corpus MAY carry thin per-platform auto-load files that an agent host reads on entry and that do nothing but point at the reader skill: `CLAUDE.md` (Claude Code), `AGENTS.md` (Codex CLI; OpenClaw only when it runs through the Codex backend). OpenClaw's native bootstrap reads `AGENTS.md` from its configured workspace rather than discovering a guide-folder copy, so native OpenClaw still relies on skill activation. The shims are **optional** -- a corpus is valid with neither, one, or both. They carry **no unique corpus data**: an identity line + "this is a Hintforge corpus, load the hintforge-reader skill" + pointers to the neutral homes where the real content lives (`warning_tiers.md`, `persona.md`, the manifest, the reader skill's `principles.md`). The reader does not require them for detection and does not read them by name as corpus data. Before v6, `CLAUDE.md` was a *required* universal-core file carrying per-game harness rules; v6 dissolved that role and relocated its content to the neutral homes (see §3 history). On v1-v5 corpora the reader still reads a present `CLAUDE.md` as the harness file (back-compat).
@@ -140,8 +139,6 @@ Every fact in a corpus that could be falsified is structured as a **claim** with
   - `late-game` → tier 2
   - `story` → tier 3
   - `dlc:<name>` → tier of DLC content + DLC flag
-
-  This mapping is a floor. The rules in `templates/warning_tiers.md` and `ingestion.md` step 3 set higher tiers for some claims (a boss's own name at `enemy-tier: 3`, a line naming or mentioning enemies in a place at 1 or more), and those win over the spoiler-derived value. In a table with a `tier` column, a row holding a boss's name takes `story` (tier 3) in that cell, because the reader maps the cell's value straight to the row's tiers.
 
 **Optional (post-distribution):**
 

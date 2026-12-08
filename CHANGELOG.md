@@ -4,6 +4,13 @@ All notable, user-visible changes to the hintforge builder land here.
 
 ## Unreleased
 
+### Enemy-tier rules, uncovered-block warning and entry-size cap withdrawn (v134, 2026-12-07)
+
+- **Withdrawn:** the enemy-tier wording added in v125 through v131 is removed from `ingestion.md`, `doctor.md`, `setup_wizard.md`, `stitch_and_zipper.md`, `templates/warning_tiers.md`, `docs/corpus-format.md`, `README.md` and `setup_answers.txt`. That includes the doctor Branch C "Tier rule changed in the template" route (the `Tier rule changed` check no longer exists), the met-first order rule for bosses and the narrator-or-ally-who-becomes-the-boss rule. The text reads as it did before v125; where v132 and v133 touched the same files their edits stay.
+- **`tools/integrity_validator.py`** (rules revision `iv-2026.12.07-1`): the `uncovered` warning class (the separate `WARNINGS:` line) and the later bullet-line and table rules that refined it are withdrawn. The validator is back to the source, tier and status checks and the `TOTALS` line only. Its tests are restored to match.
+- **`docs/corpus-format.md`:** the 4,000-byte entry-size cap and the `(detail)` archive entry are removed. The `CHECKPOINT.md` limit and the changelog move are unchanged.
+- **Existing corpora:** no format change and no migration step. A guide that already applied the withdrawn tier wording keeps it; nothing in the builder requires or checks it.
+
 ### Read-aloud hook: markdown stripped before the long-reply cut, sentence stops at line breaks; docs name edge-tts as the only engine (v133, 2026-12-07)
 
 - **`templates/tts/windows/tts_hook.ps1`:** markdown is stripped before the over-300-characters first-line cut (the limits, 300 and 1,500 characters, are unchanged), so a first line that is only markup no longer decides what is spoken. A line break after a line with no closing punctuation (`. ! ? : ;`) now becomes a sentence stop, so headings and list items no longer run into the next sentence. The text transform is a function, and `-SelfTestFile <text file>` prints the text that would be handed to edge-tts without synthesizing.
