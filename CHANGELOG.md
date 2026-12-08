@@ -4,6 +4,13 @@ All notable, user-visible changes to the hintforge builder land here.
 
 ## Unreleased
 
+### Read-aloud hook: markdown stripped before the long-reply cut, sentence stops at line breaks; docs name edge-tts as the only engine (v133, 2026-12-07)
+
+- **`templates/tts/windows/tts_hook.ps1`:** markdown is stripped before the over-300-characters first-line cut (the limits, 300 and 1,500 characters, are unchanged), so a first line that is only markup no longer decides what is spoken. A line break after a line with no closing punctuation (`. ! ? : ;`) now becomes a sentence stop, so headings and list items no longer run into the next sentence. The text transform is a function, and `-SelfTestFile <text file>` prints the text that would be handed to edge-tts without synthesizing.
+- **Docs:** the hook uses `edge-tts` only and needs a network connection; if synthesis fails the failure is logged and that reply is not spoken. Text that said the hook falls back to Windows SAPI (or that the documented pattern is SAPI) is corrected in the TTS README, setup wizard, instantiation, distribution, OS-compatibility and optional-modules docs.
+- **Existing guides:** no corpus change. A guide that installed the hook earlier keeps its old copy until the file is re-copied from `templates/tts/windows/`.
+- Also ships with the reader's resume-recap change (see the reader changelog).
+
 ### Changelog move script accepts the old link-form pointer (v132, 2026-12-07)
 
 - **`tools/changelog_move.py`:** a guide whose last changelog line is the older link form, `Older entries: see [archive/harness_changelog.md](archive/harness_changelog.md).` (optional final period, optional trailing spaces), is now treated as the same pointer and rewritten to `Older entries: archive/harness_changelog.md`. Any other text on that line, another link text or target, or another archive file is still refused with nothing written. Tests added.

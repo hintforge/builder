@@ -11,7 +11,7 @@ Three opt-in modules extend the core with voice in, voice out, and live game-sta
 ## Hard rules for all optional modules
 
 1. **Off by default.** A guide instantiated from the standard templates must work fully without any module. Modules add ergonomics; they never gate functionality.
-2. **OS-quarantined.** Each module declares its supported OS list. PTT and TTS ship a tested Windows tier (PowerShell + AHK + WPF MediaPlayer / SAPI / edge-tts dependencies, in `ptt/windows/` and `tts/windows/`); Mac and Linux ports are agent-built on demand from `_build_for_other_platforms.md` and carry an untested-disclaimer until promoted back into the framework as `mac/` / `linux/` subfolders. save-watcher is cross-platform Python but the per-game parser is the user's job.
+2. **OS-quarantined.** Each module declares its supported OS list. PTT and TTS ship a tested Windows tier (PowerShell + AHK + WPF MediaPlayer / edge-tts dependencies, in `ptt/windows/` and `tts/windows/`); Mac and Linux ports are agent-built on demand from `_build_for_other_platforms.md` and carry an untested-disclaimer until promoted back into the framework as `mac/` / `linux/` subfolders. save-watcher is cross-platform Python but the per-game parser is the user's job.
 3. **Self-contained.** A module's files live in known locations within `<game>/` (per the module's README). Removing those files removes the module cleanly.
 4. **Prereqs documented up front.** Each module's README lists every dependency (system installs, Python packages, model downloads with sizes) before the user touches anything.
 5. **Token-cost honest.** Per Principle #13, every module's README states real token cost -- manual install vs. wizard-assisted, normal-use cost vs. setup cost.

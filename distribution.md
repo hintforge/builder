@@ -146,7 +146,7 @@ Currently personas are a per-game two-voice toggle defined in the per-game `pers
 A pluggable list where users register any number of voices. Each persona has:
 - **Name** (displayed to the user)
 - **Voice description** (tone, address style, signature tics)
-- **TTS engine binding** (which voice on which platform -- SAPI on Windows, `say` voice on macOS, `espeak` voice profile on Linux)
+- **TTS engine binding** (which voice on which platform -- `edge-tts` on Windows, `say` voice on macOS, `espeak` voice profile on Linux)
 - **Source/origin** (original creation / public-domain figure / user's own -- so the registry can honor copyright stance)
 
 ### Shipped library: original or non-copyrighted only
@@ -159,7 +159,7 @@ The public hintforge repo's persona library ships only:
 Users may register additional personas in their own private forks -- game-character AIs, sci-fi AI archetypes, film-AI voices, custom creations. The framework supports this via the registry but does not endorse, ship, or distribute copyrighted voice configurations. This stance keeps the public library clear of takedown targets.
 
 ### Cross-platform TTS engine
-- **Windows:** SAPI via PowerShell (basic) or `edge-tts` neural voices via Stop hook (premium reference pattern specced in `templates/optional_modules.md`)
+- **Windows:** `edge-tts` neural voices via a PowerShell Stop hook (reference pattern in `templates/tts/windows/`; needs network, and if synthesis fails the reply is not spoken)
 - **macOS:** `say` command with voice argument
 - **Linux:** `espeak` or `festival`, configurable per persona
 - Fallback for users without TTS: text-only output, persona name shown as a label.

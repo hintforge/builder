@@ -36,7 +36,7 @@ The Windows module has five files. Each has a logical equivalent on Mac/Linux:
 - PowerShell regex via `-replace` → `sed` or bash parameter expansion. The markdown-stripping logic is the most regex-heavy part of the hook -- port carefully.
 - PowerShell `Start-Process -NoNewWindow` (background async playback) → `& \!` (bash background job) plus `disown` if the parent will exit before playback finishes.
 
-### SAPI / edge-tts voice list → Mac / Linux equivalents
+### edge-tts voice list → Mac / Linux equivalents
 
 **On Mac (`say`):**
 - `say -v ?` lists every installed voice. Format: `Name (locale) -- sample sentence`.

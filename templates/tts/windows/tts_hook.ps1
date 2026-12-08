@@ -3,7 +3,66 @@
 # message text from the transcript JSONL, strips markdown, synthesizes via
 # edge-tts (en-US-AvaNeural -- Microsoft's Copilot voice), and plays the MP3.
 #
-# Falls back silently on any failure -- never blocks the session.
+# edge-tts only (needs network). There is no other speech engine: if synthesis fails the
+# failure is logged and the reply is not spoken. Never blocks the session.
+#
+# Self-test: `powershell.exe -NoProfile -File tts_hook.ps1 -SelfTestFile <utf8 text file>`
+# prints the exact text that would be handed to edge-tts, then exits (no synthesis, no log).
+
+param([string]$SelfTestFile)
+
+function ConvertTo-SpokenText([string]$text) {
+    $rawLength = $text.Length
+
+    # Strip markdown noise that sounds awful when spoken. This runs BEFORE the long-reply
+    # cut below, so a first line that is only markup (a code fence, a bare URL, a link-only
+    # line) is gone before we pick the first line to speak.
+    $text = [regex]::Replace($text, '```[\s\S]*?```', ' ')          # code fences
+    $text = [regex]::Replace($text, '`[^`]*`', ' ')                  # inline code
+    $text = [regex]::Replace($text, '\[([^\]]+)\]\([^\)]+\)', '$1')  # markdown links -> label
+    $text = [regex]::Replace($text, 'https?://\S+', ' ')             # bare URLs
+    $text = [regex]::Replace($text, '[*_#>~]', '')                   # markdown emphasis chars
+    # Defensive TTS-output strip: replace em/en dashes with commas. Neural voices read the
+    # raw character as either an awkward overlong pause or the literal word "dash". Lower-effort
+    # models don't always honor the persona's "no em dash" rule -- belt-and-suspenders.
+    # The dash characters are built from [char] code points (0x2013, 0x2014), NOT literal
+    # Unicode and NOT PowerShell `u{} escapes: this file must stay ASCII-only (Windows
+    # PowerShell 5.1 decodes BOM-less UTF-8 as Windows-1252, turning literal dashes into
+    # mojibake) and must run under 5.1 (which lacks the PS6+ `u{} string escape). [char]
+    # codes keep the source pure ASCII and behave identically under 5.1 and 7.
+    $text = [regex]::Replace($text, ('[' + [char]0x2013 + [char]0x2014 + ']'), ', ')   # en dash, em dash -> comma
+
+    # If the reply is long (>300 chars of the original), only speak the first non-empty line --
+    # the user can read the rest. Keeps voice as a quick lead-in, not a recital.
+    if ($rawLength -gt 300) {
+        $firstLine = ($text -split "`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | Select-Object -First 1)
+        if ($firstLine) { $text = $firstLine.Trim() } else { $text = '' }
+    }
+
+    # A line break after a line with no closing punctuation (. ! ? : ;) becomes a sentence
+    # stop, so a heading or list item does not run into the next sentence. A closing quote or
+    # bracket after the punctuation still counts as closed.
+    $kept = @()
+    foreach ($line in ($text -split "`r?`n")) {
+        $t = $line.Trim()
+        if ($t -eq '') { continue }
+        if ($t -notmatch '[.!?:;][)\]"'']*$') { $t = $t + '.' }
+        $kept += $t
+    }
+    $text = ($kept -join ' ')
+
+    $text = [regex]::Replace($text, '\s+', ' ').Trim()
+
+    # Cap length so a runaway message can't tie up the speech engine forever.
+    if ($text.Length -gt 1500) { $text = $text.Substring(0, 1500) + '...' }
+    return $text
+}
+
+if ($SelfTestFile) {
+    $raw = [System.IO.File]::ReadAllText($SelfTestFile, [System.Text.Encoding]::UTF8)
+    Write-Output (ConvertTo-SpokenText $raw)
+    exit 0
+}
 
 try {
     # Global log lives in user home so it captures decisions for sessions in any folder
@@ -146,34 +205,11 @@ try {
     $text = ($parts -join "`n").Trim()
     if ([string]::IsNullOrWhiteSpace($text)) { exit 0 }
 
-    # If the reply is long (>300 chars), only speak the first non-empty line --
-    # the user can read the rest. Keeps voice as a quick lead-in, not a recital.
-    if ($text.Length -gt 300) {
-        $firstLine = ($text -split "`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | Select-Object -First 1)
-        if ($firstLine) { $text = $firstLine.Trim() }
-        "$(Get-Date -Format o) long reply: speaking first line only" | Out-File -FilePath $logPath -Append -Encoding utf8
-    }
-
-    # Strip markdown noise that sounds awful when spoken.
-    $text = [regex]::Replace($text, '```[\s\S]*?```', ' ')          # code fences
-    $text = [regex]::Replace($text, '`[^`]*`', ' ')                  # inline code
-    $text = [regex]::Replace($text, '\[([^\]]+)\]\([^\)]+\)', '$1')  # markdown links -> label
-    $text = [regex]::Replace($text, 'https?://\S+', ' ')             # bare URLs
-    $text = [regex]::Replace($text, '[*_#>~]', '')                   # markdown emphasis chars
-    # Defensive TTS-output strip: replace em/en dashes with commas. Neural voices read the
-    # raw character as either an awkward overlong pause or the literal word "dash". Lower-effort
-    # models don't always honor the persona's "no em dash" rule -- belt-and-suspenders.
-    # The dash characters are matched via .NET-regex \u escapes, NOT literal Unicode and NOT
-    # PowerShell `u{} escapes: this file must stay ASCII-only (Windows PowerShell 5.1 decodes
-    # BOM-less UTF-8 as Windows-1252, turning literal dashes into mojibake) and must run under
-    # 5.1 (which lacks the PS6+ `u{} string escape). \uXXXX is resolved by the regex engine,
-    # so the source stays pure ASCII and behaves identically under 5.1 and 7.
-    $text = [regex]::Replace($text, '[\u2013\u2014]', ', ')          # en dash, em dash -> comma
-    $text = [regex]::Replace($text, '\s+', ' ').Trim()
+    # Turn the raw reply into the text handed to edge-tts (markdown strip, long-reply
+    # first-line cut, sentence stops, whitespace collapse, 1500-char cap). Defined above.
+    $text = ConvertTo-SpokenText $text
     if ([string]::IsNullOrWhiteSpace($text)) { exit 0 }
-
-    # Cap length so a runaway message can't tie up the speech engine forever.
-    if ($text.Length -gt 1500) { $text = $text.Substring(0, 1500) + '...' }
+    "$(Get-Date -Format o) spoken text len=$($text.Length)" | Out-File -FilePath $logPath -Append -Encoding utf8
 
     # Select voice based on active persona (read from the active game folder's persona.md),
     # Persona regex uses [^*]+ (not \w+) so multi-word persona names match.

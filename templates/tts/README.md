@@ -15,7 +15,7 @@ Check these before starting setup. TTS will not run without all three.
 
 - **Windows 10 or 11.** The Stop hook is a PowerShell script using WPF MediaPlayer for playback.
 - **PowerShell** (built-in on Windows; no separate install).
-- **SAPI / `edge-tts` voices.** The hook synthesizes through `edge-tts` (Microsoft's free neural endpoint, no API key) and falls back to SAPI voices if needed. Install via `pip install edge-tts` (requires Python 3.10+).
+- **`edge-tts` and a network connection.** The hook synthesizes through `edge-tts` (Microsoft's free neural endpoint, no API key) and has no other speech engine: it needs network access, and if synthesis fails the failure is logged and that reply is not spoken. Install via `pip install edge-tts` (requires Python 3.10+).
 
 ## Install steps (Windows)
 

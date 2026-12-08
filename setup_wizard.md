@@ -422,7 +422,7 @@ The voice-agnostic discipline that applies to every persona in every corpus -- p
 > **What this step is about:** "Text-to-Speech" (TTS) means the assistant reads its responses out loud through your computer's speakers, instead of (or in addition to) showing them as text. Some people like this for an immersive game-companion vibe; most people skip it.
 
 > **⚠️ Heads-up for Claude Pro users -- strongly consider skipping this step.**
-> Setting up read-aloud takes **5-15 messages** for a basic in-wizard SAPI hook, or **30-60 messages** for the full persona-aware Edge TTS / Whisper PTT setup specced in [`templates/optional_modules.md`](templates/optional_modules.md). Either way, voice availability varies by OS and matching a specific in-character voice is approximate at best. On Pro, those messages are better spent on actual gameplay questions.
+> Setting up read-aloud takes **5-15 messages** for the basic edge-tts hook, or **30-60 messages** for the full persona-aware Edge TTS / Whisper PTT setup specced in [`templates/optional_modules.md`](templates/optional_modules.md). Either way, voice availability varies by OS and matching a specific in-character voice is approximate at best. On Pro, those messages are better spent on actual gameplay questions.
 > You can always add read-aloud later by saying "set up read-aloud for this guide" once you're more familiar with the framework.
 
 > **For technical users who want the full setup** (TTS + push-to-talk voice input): see [`templates/optional_modules.md`](templates/optional_modules.md) -- the spec for three opt-in capability modules (PTT, TTS, save-state). Code-intensive (requires Python + pip + manual settings edits) but produces a hands-free voice-conversation experience. The wizard does NOT install these; the spec describes the contract that future drop-in templates will fulfill, with the in-tree reference impl as the worked example.
@@ -435,7 +435,7 @@ The voice-agnostic discipline that applies to every persona in every corpus -- p
 
 **If yes:**
 - "Match the persona voice as closely as possible (game-themed character voice), or just use your computer's default voice?"
-- OS-detect: Windows → SAPI available; Mac → `say` available; Linux → check for `espeak` / `festival`. If none available: "Read-aloud isn't available on your system right now -- skipping."
+- OS-detect: Windows → `edge-tts` (needs Python and a network connection; there is no fallback engine, so if it fails the reply is not spoken); Mac → `say` available; Linux → check for `espeak` / `festival`. If none available: "Read-aloud isn't available on your system right now -- skipping."
 - If persona-matching: "Voice matching is approximate -- your computer's voices won't sound exactly like the game character. OK to try anyway?"
 - **Add the new game folder's absolute path to `~/.claude/tts_game_folders.txt`** (one path per line; create the file if it doesn't exist).
 - **Stale-entry sweep -- required, not optional.** Before writing the new line, read every existing path in `~/.claude/tts_game_folders.txt` and check whether it resolves on disk. For any path that doesn't exist (e.g., a guide that was renamed, moved, or deleted), surface it to the user once: *"`<stale path>` in your TTS allowlist no longer exists -- remove it? (yes / keep)"* -- and act on the answer in the same step. Do NOT leave stale entries in place "just to be safe": they're dead weight at best, and worse, they signal to future agents that working around stale state is acceptable. The user-global allowlist is shared cross-game state, and reconciling it with reality is part of touching it.
@@ -443,7 +443,7 @@ The voice-agnostic discipline that applies to every persona in every corpus -- p
 **Capture (only if enabled):**
 - `[TTS_ENABLED]`, `[TTS_STYLE]` (`persona-matched` / `generic`)
 
-**Note on portability:** the Windows + PowerShell + SAPI pattern is what's documented today. Mac (`say`) and Linux (`espeak` / `festival`) variants are a roadmap deliverable, alongside a richer pluggable persona library with iconic AI voices.
+**Note on portability:** the Windows + PowerShell + edge-tts pattern is what's documented today. Mac (`say`) and Linux (`espeak` / `festival`) variants are a roadmap deliverable, alongside a richer pluggable persona library with iconic AI voices.
 
 **Default for the first-user test:** skipped.
 

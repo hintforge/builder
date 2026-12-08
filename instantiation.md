@@ -95,7 +95,7 @@ If the save is encrypted or proprietary-binary, skip. Note in CHECKPOINT what wa
 
 ## Step 7 -- Optional: persona TTS hook
 
-If the persona is fun enough to hear spoken aloud, the documented pattern (Windows SAPI + path-guarded PowerShell hook script in `<game>/.claude/`) is portable. A pluggable persona library with iconic AI voices is on the roadmap (see `distribution.md`); today, system TTS speaking the response text is the simple starter.
+If the persona is fun enough to hear spoken aloud, the documented pattern (Windows edge-tts + path-guarded PowerShell hook script in `<game>/.claude/`) is portable. A pluggable persona library with iconic AI voices is on the roadmap (see `distribution.md`); today, system TTS speaking the response text is the simple starter.
 
 ## Step 8 -- Publish to GitHub (not yet documented)
 
