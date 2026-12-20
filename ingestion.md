@@ -444,8 +444,6 @@ Rules for this block:
 
   **Do NOT advertise the reddit sweep in mid-cascade recaps.** Running the sweep between cascade phases (post-P1 with P2 pending, post-P2 with P3 pending) sets up a corpus state where the next phase's step-7 reconciliation must propagate supersessions across files that already carry `status: research-integrated` from a prior phase + sweep mix. The sweep belongs at one of two points: (a) post-final-research-phase, pre-stitch (advertised by the FINAL-brief branch above), or (b) doctor Branch B/C (post-cascade top-ups). Both keep the sweep-augmented corpus out of the mid-cascade ingestion-against-prior-phase-content path.
 
-**Close with the ref line.** After the CHECKPOINT update above, emit the session-close ref line (builder `SKILL.md`, "Session-close ref line") as the last line of the recap.
-
 ## Integration discipline (applies across all phases)
 
 - **Research fills empty gates; live-observed wins on conflicts about embodied detail.** When research output and user-flagged live-observed content disagree, embodied detail (in-game text the user transcribed, witnessed sequence, recorded gameplay) wins. Research only fills gaps.

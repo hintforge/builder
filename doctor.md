@@ -158,7 +158,6 @@ Log the violation counts and the actions taken in the CHECKPOINT harness changel
 - After the entries, run the changelog move ([`docs/corpus-format.md`](docs/corpus-format.md) §1, "CHECKPOINT size and the changelog archive").
 - One-screen recap to the user: which branches ran, what changed, what research handoffs need to happen, any reconciliation actions taken.
 - **Scope the recap to where the work actually landed.** If this run wrote to a non-default branch (see pre-flight), the recap says so and names the merge as the outstanding step. "Fixed", "updated", "pushed" with no such qualifier are claims about the guide itself, and from a side branch they are false -- the repair is real, the guide does not have it yet.
-- **Close with the ref line** (builder `SKILL.md`, "Session-close ref line"), after the CHECKPOINT entry. On a non-default branch the line names that branch, which is what keeps later analysis scoped to where the work landed.
 
 ## Discipline rules
 
