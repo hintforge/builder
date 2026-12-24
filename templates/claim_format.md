@@ -81,6 +81,8 @@ A **name's tier** is the strictest tier among the lines that introduce, list or 
 
 These carry no tag, so nothing hides them. Never put a name whose tier is `late-game` or `story` in one, nor an event from that part of the game. Use a neutral label that still says what the section is for ("Final area", "Second route", `puzzles/east_wing_door.md`) and write the real name in the first tagged line below it, where search still finds it. A `progression` name is allowed where the file is looked up by that name (a zone, a boss, a companion).
 
+The reader opens `nav/<zone-id>.md` and `<class>/<entity-id>.md` by id, so those filenames follow the id. Pick a neutral id (`hidden_companion_1`) when you first create a late zone or a hidden entity. Never rename such a file alone in an existing guide: the id, the file and every reference change together or not at all.
+
 ### Corroboration label -- how the single-source flag lives in the corpus
 
 Research results label each fact `[Confirmed: N sources, M languages]` or `[Single source -- verify · class:<class>]` (the two corroboration labels; no others). The label travels with the claim into the corpus: write it on the claim's `_source:` line, after the closing underscore, separated by one space.
