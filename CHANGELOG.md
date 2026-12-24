@@ -4,6 +4,14 @@ All notable, user-visible changes to the hintforge builder land here.
 
 ## Unreleased
 
+### What tier a name has; late names and build talk kept out of headings, titles and filenames (v137, 2026-12-24)
+
+- **`templates/claim_format.md`:** new "What tier a name has": a name's tier is the strictest tier among the lines that introduce, list or locate it; a passing mention does not count, and a reveal written beside a name does not raise the name. New "Headings, file titles and filenames": these carry no tag, so a name or event tiered `late-game` or `story` never goes in one. Files opened by id get a neutral id when they are created.
+- **`ingestion.md`:** the same rule for headings and filenames, and no build talk (phase labels, "this pass") in headings or sentences.
+- **`doctor.md`** and **`stitch_and_zipper.md`:** the misclassification repair, the tier-sweep reading and the edge-row tier use the definition above.
+- **Existing corpus impact:** no format change. Relabel headings and file titles that name late content, and move the real name into the first tagged line below. Never rename a file that is opened by id on its own: the id, the file and every reference change together or not at all.
+- Also ships with the reader's close-on-the-answer change (see the reader changelog).
+
 ### Enemy-tier rules, uncovered-block warning and entry-size cap withdrawn (v134, 2026-12-07)
 
 - **Withdrawn:** the enemy-tier wording added in v125 through v131 is removed from `ingestion.md`, `doctor.md`, `setup_wizard.md`, `stitch_and_zipper.md`, `templates/warning_tiers.md`, `docs/corpus-format.md`, `README.md` and `setup_answers.txt`. That includes the doctor Branch C "Tier rule changed in the template" route (the `Tier rule changed` check no longer exists), the met-first order rule for bosses and the narrator-or-ally-who-becomes-the-boss rule. The text reads as it did before v125; where v132 and v133 touched the same files their edits stay.
