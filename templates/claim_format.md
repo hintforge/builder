@@ -67,6 +67,20 @@ _source: https://example.org/charms · capture: web_fetch · confidence: medium 
 
 Here the table tag is the strictest tier in the table (`story`); the Frost Charm row overrides it with `none`. A reader below the story tier sees only the `none` row. Tag a mixed table at its strictest row so a row without a `tier` value is never under-tagged.
 
+### What tier a name has
+
+A **name's tier** is the strictest tier among the lines that introduce, list or locate it: its own entry, its row in a roster or table, the line that says where it is. A line that only mentions the name on the way to another fact does not count.
+
+- A name every player sees before play starts (store page, main menu, lobby, options) is tier 0.
+- A listing marked unverified still counts.
+- The tier belongs to the name, not to a reveal written beside it. "The sealed gate opens with the Bell Key" and "the Bell Key destroys the city" are two claims with two tiers; the second does not raise the first.
+- One name used for two things (a weapon and an ending's device) has a tier for each. Say which one is meant on the stricter line.
+- When a name's tier changes, sweep the guide again for lines that still name it at the old tier.
+
+### Headings, file titles and filenames
+
+These carry no tag, so nothing hides them. Never put a name whose tier is `late-game` or `story` in one, nor an event from that part of the game. Use a neutral label that still says what the section is for ("Final area", "Second route", `puzzles/east_wing_door.md`) and write the real name in the first tagged line below it, where search still finds it. A `progression` name is allowed where the file is looked up by that name (a zone, a boss, a companion).
+
 ### Corroboration label -- how the single-source flag lives in the corpus
 
 Research results label each fact `[Confirmed: N sources, M languages]` or `[Single source -- verify · class:<class>]` (the two corroboration labels; no others). The label travels with the claim into the corpus: write it on the claim's `_source:` line, after the closing underscore, separated by one space.

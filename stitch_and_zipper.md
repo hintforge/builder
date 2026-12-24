@@ -145,7 +145,7 @@ Stitch writes two things per high-confidence or user-confirmed edge:
 > **Cross-system dependency** -- see `dependencies.md` DEP-[NNN].
 ```
 
-Every edge row carries a `tier` (the strictest tier of anything its description names), so the reader can hide the row until the player's dials cover it. Check each cross-ref against the tier of the block it sits in before writing it, not afterwards. Under the reach rule in [`templates/claim_format.md`](templates/claim_format.md) a tag line covers what sits directly above it, so a run of cross-ref lines placed after a claim's tag line is a block of its own and reads as tier 0: either keep every summary in that run at tier 0 (bare pointers for the rest), or put a `_source:` tag line directly under the run, at the strictest tier it names.
+Every edge row carries a `tier` (the strictest tier of the fact it states and of the names in its description; a name's tier is defined in [`templates/claim_format.md`](templates/claim_format.md) "What tier a name has"), so the reader can hide the row until the player's dials cover it. Check each cross-ref against the tier of the block it sits in before writing it, not afterwards. Under the reach rule in [`templates/claim_format.md`](templates/claim_format.md) a tag line covers what sits directly above it, so a run of cross-ref lines placed after a claim's tag line is a block of its own and reads as tier 0: either keep every summary in that run at tier 0 (bare pointers for the rest), or put a `_source:` tag line directly under the run, at the strictest tier it names.
 
 ### Chat output discipline
 
