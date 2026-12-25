@@ -4,6 +4,11 @@ All notable, user-visible changes to the hintforge builder land here.
 
 ## Unreleased
 
+### `limitations.md` gets a status line with its first tag line (v140, 2026-12-25)
+
+- **`ingestion.md`** and **`docs/corpus-format.md`:** a `limitations.md` that carries tag lines (v139) also carries `**status:** research-integrated`, so the integrity check does not report a missing status. A file without tag lines still needs none.
+- **Existing corpora:** no format change.
+
 ### Conflict rows carry a tier; pointers reach achievement entries; ingestion waits for the classifier (v139, 2026-12-25)
 
 - **`templates/dependencies.md`** and **`stitch_and_zipper.md`:** the `## Corpus inconsistencies` table has a `tier` column, holding the strictest tier of the passages a row cites. A resolved row is removed; one with no authoritative source stays open with its tier.
