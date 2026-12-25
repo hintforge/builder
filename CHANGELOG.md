@@ -4,6 +4,12 @@ All notable, user-visible changes to the hintforge builder land here.
 
 ## Unreleased
 
+### Collectible map: every kind of thing gets its own icon (v138, 2026-12-25)
+
+- **`docs/corpus-format.md`** section 5: `extract_tools/collectible_map.json` names an `icon` for each category and each kind of place, so shape tells the kinds apart and colour backs it up.
+- **Existing corpora:** no format change. A guide with a collectible map adds an `icon` to each category (names in the reader's `tools/collectible-map/icons.json`) and rebuilds the page with `build_map.py`; until then its map draws as before.
+- Ships with the reader's map-icon change (see the reader changelog).
+
 ### What tier a name has; late names and build talk kept out of headings, titles and filenames (v137, 2026-12-24)
 
 - **`templates/claim_format.md`:** new "What tier a name has": a name's tier is the strictest tier among the lines that introduce, list or locate it; a passing mention does not count, and a reveal written beside a name does not raise the name. New "Headings, file titles and filenames": these carry no tag, so a name or event tiered `late-game` or `story` never goes in one. Files opened by id get a neutral id when they are created.
