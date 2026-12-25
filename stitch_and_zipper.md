@@ -244,7 +244,7 @@ The flag resets to `false` when stitch completes.
    Report both classes with file:line alongside 3b. Do not auto-fix a dangling reference: it may indicate missing content or a stale pointer. Flag it for the user or a doctor branch C repair.
 
 4. Model reads corpus files per scope. Two sub-passes:
-   - **Re-audit existing edges:** For each row already in `dependencies.md`, run the per-edge convergence audit (open cited sources, verify specific values). Surface contradictions to `## Corpus inconsistencies`.
+   - **Re-audit existing edges:** For each row already in `dependencies.md`, run the per-edge convergence audit (open cited sources, verify specific values). Surface contradictions to `## Corpus inconsistencies`. When an endpoint is an entry in `achievements.md` and no bare pointer to the edge stands under its heading, add it (form: "In `achievements.md`" above).
    - **Find new edges:** For each new convergence meeting the **write threshold** (2+ files, 2+ topic directories): run the per-edge convergence audit, then write to `dependencies.md` and inline cross-refs, no chat surface. Edges that do not meet the threshold are skipped silently -- never proposed in chat.
 
      **Post-write contradiction check (mandatory for each new edge).** After writing the edge, extract the edge's specific claim values (the actionable nouns: zone IDs, item names, achievement names, mod names, NPC names, sequence triggers) and `grep -rn "<value>" <corpus>` for each one across the whole corpus, NOT just the cited sources (with the same exclusions as step 5c, including `archive/` and `save_schema.md`). For every match in a file NOT listed in the edge's source column:

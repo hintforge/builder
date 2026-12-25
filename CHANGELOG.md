@@ -4,6 +4,13 @@ All notable, user-visible changes to the hintforge builder land here.
 
 ## Unreleased
 
+### Template and stitch text match the v139 and v140 rules (v141, 2026-12-25)
+
+- **`templates/limitations.md`:** an entry's tag stands on its own line, not behind a bullet (the integrity check rejects the bullet form), and the template says when the file needs its status line.
+- **`ingestion.md`:** the status check covers a `limitations.md` with tag lines; the wait for the classifier is about claims, not the empty class folders made earlier.
+- **`stitch_and_zipper.md`:** the re-audit of existing edges adds a missing pointer under an achievement entry.
+- **Existing corpora:** no format change. A `limitations.md` with a tag behind a bullet moves the tag to its own line.
+
 ### `limitations.md` gets a status line with its first tag line (v140, 2026-12-25)
 
 - **`ingestion.md`** and **`docs/corpus-format.md`:** a `limitations.md` that carries tag lines (v139) also carries `**status:** research-integrated`, so the integrity check does not report a missing status. A file without tag lines still needs none.
@@ -13,7 +20,7 @@ All notable, user-visible changes to the hintforge builder land here.
 
 - **`templates/dependencies.md`** and **`stitch_and_zipper.md`:** the `## Corpus inconsistencies` table has a `tier` column, holding the strictest tier of the passages a row cites. A resolved row is removed; one with no authoritative source stays open with its tier.
 - **`stitch_and_zipper.md`** and **`templates/achievements.md`:** a cross-reference into `achievements.md` is a bare pointer directly under the entry's heading.
-- **`ingestion.md`:** no guide file is written before the spoiler classifier has handed back. A line in `limitations.md` that names gated content carries a tier.
+- **`ingestion.md`:** no claim is written into a guide file before the spoiler classifier has handed back. A line in `limitations.md` that names gated content carries a tier.
 - **Existing corpora:** no format change. The next stitch run adds the `tier` column to an older conflicts table and the missing achievement pointers.
 
 ### Collectible map: every kind of thing gets its own icon (v138, 2026-12-25)

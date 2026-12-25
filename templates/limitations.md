@@ -1,5 +1,7 @@
 # [GAME NAME] -- Limitations & Blocked Sources
 
+[When this file gets its first tag line, add `**status:** research-integrated` here. Without tag lines it needs none. Delete this note.]
+
 Sources I found that look useful but couldn't fully fetch -- paywalls, Cloudflare, age gates, video-only content, etc. URLs preserved so the player (or another contributor) can open them in a real browser.
 
 ## How to read this file
@@ -43,7 +45,8 @@ Merge repeated URLs with dated evidence retained. Read tools can also be recorde
 - Why I think it has the answer: [1-2 lines]
 - What I could glean before the block: [snippet info, if any -- even partial information helps]
 - Best alternative I did get to: [other source / file in this guide]
-- Tag line: [only when the entry names content above tier `none`: a `_source:` line with the strictest tier it names. Otherwise name the topic only and leave this out]
+
+[Only when the entry names content above tier `none`: a full tag line here, at the start of its own line and never behind a bullet, with the strictest tier the entry names. Form: `templates/claim_format.md`. Otherwise name the topic only and leave this out.]
 
 ## Always-blocked categories
 
