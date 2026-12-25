@@ -43,6 +43,7 @@ Merge repeated URLs with dated evidence retained. Read tools can also be recorde
 - Why I think it has the answer: [1-2 lines]
 - What I could glean before the block: [snippet info, if any -- even partial information helps]
 - Best alternative I did get to: [other source / file in this guide]
+- Tag line: [only when the entry names content above tier `none`: a `_source:` line with the strictest tier it names. Otherwise name the topic only and leave this out]
 
 ## Always-blocked categories
 

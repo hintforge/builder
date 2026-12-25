@@ -111,7 +111,7 @@ For each edge -- both new candidates and existing edges already in `dependencies
 1. **Identify the specific factual claim the edge text makes** -- a zone name, a chapter, an item, a sequence, a PoNR trigger -- the actionable content of the edge, not the topic.
 2. **For each source file cited:** open it (or re-open if already read) and locate the passage that supports the specific claim. The passage must state the same value the edge claims, not just mention the same topic.
 3. **If a cited source contradicts the edge text** (e.g., source says "zone X" but edge says "zone Y"), this is a **corpus inconsistency**, not an edge failure. Do NOT silently use the value the model believes is correct. Surface the contradiction explicitly:
-   - Add a row to `dependencies.md` under the `## Corpus inconsistencies` section: "File A says X; File B says Y; suspected authoritative source: [the entity file if one exists, else leave blank for user to resolve]."
+   - Add a row to `dependencies.md` under the `## Corpus inconsistencies` section: "File A says X; File B says Y; suspected authoritative source: [the entity file if one exists, else leave blank for user to resolve]." The row repeats both values, so its `tier` cell holds the strictest tier of the passages it cites. An older table without that column gets it now.
    - For new edges: skip writing the edge until the inconsistency is resolved.
    - For existing edges: leave the edge row in place but add the inconsistency row. The edge text may be correct even when a cited source is wrong -- the inconsistency flags the source for repair, not the edge for removal.
 4. **If all cited sources agree on the specific value, write the edge (new) or confirm it (existing).**
@@ -138,6 +138,8 @@ Stitch writes two things per high-confidence or user-confirmed edge:
 ```
 > **Cross-system dependency** -- see `dependencies.md` DEP-[NNN]: [one-sentence summary of the dependency].
 ```
+
+**In `achievements.md`** the pointer goes directly under the entry's `###` heading, before the `- **id:**` line, and is always the bare form (`see `dependencies.md` DEP-[NNN]`, no summary). The entry's own tier and `hidden` fields then cover it. Do not skip the file: the reader answers achievement questions from it alone.
 
 **Write-time spoiler rule (cross-refs and edge rows).** A cross-ref line sits inside a file or block that carries a tier, and the reader sees it at that tier. The summary may name only content at or below the tier of the block it sits in. When the dependency involves content above that tier, write the bare pointer instead, and keep the full description in the `dependencies.md` row:
 
@@ -261,7 +263,8 @@ The flag resets to `false` when stitch completes.
    - Re-read the cited sources to confirm the contradiction is still live.
    - Identify the authoritative source (entity files > index files > narrative files; explicit P3 research > inherited P2 stub).
    - Edit the wrong source to match the authoritative value. If the edge text itself is wrong, edit the edge text and propagate to inline cross-refs.
-   - Remove the inconsistency row from `## Corpus inconsistencies` (the run log's `Inconsistencies surfaced` count still includes it; see 5d).
+   - If no source is authoritative, leave the row `open` with its `tier` filled in; do not pick a value.
+   - Once a row is resolved, remove it from `## Corpus inconsistencies` (the run log's `Inconsistencies surfaced` count still includes it; see 5d).
 
 
    5c. **Propagation check (mandatory after every edge-text correction in 5b).** When step 5b edits an edge's text (not just a source file) to replace a wrong value with the authoritative one, the wrong value may live in inline cross-refs, sibling-file summaries, and unrelated-looking cross-references scattered across the corpus. The audit cannot reach these because its read scope is `(edge × cited-source)` -- inline propagation surfaces are not part of any edge's cited list. For each edge-text correction:

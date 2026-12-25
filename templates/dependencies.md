@@ -38,8 +38,10 @@ Each independently testable relationship gets its own DEP row and audit. A genui
 
 Stitch's per-edge convergence audit (see [`stitch_and_zipper.md`](https://github.com/hintforge/builder/blob/main/stitch_and_zipper.md) Phase B) populates this section when a candidate edge's cited sources contradict each other. Each row records the contradiction; resolving it is the user's call (or a follow-up doctor / ingestion run). Edges blocked on an unresolved entry are NOT written to the tables above until the inconsistency is closed.
 
-| Detected | Files | Conflicting values | Suspected authoritative source | Status |
-|----------|-------|--------------------|--------------------------------|--------|
-| YYYY-MM-DD | [file-A.md], [file-B.md] | A says "[X]"; B says "[Y]" | [entity-or-primary-vector file, or blank for user to resolve] | open |
+| Detected | Files | Conflicting values | Suspected authoritative source | tier | Status |
+|----------|-------|--------------------|--------------------------------|------|--------|
+| YYYY-MM-DD | [file-A.md], [file-B.md] | A says "[X]"; B says "[Y]" | [entity-or-primary-vector file, or blank for user to resolve] | [spoiler vocabulary] | open |
+
+<!-- `tier`: the strictest tier of the passages the row cites, because the row repeats their values. A row that stays in the table keeps its tier whatever its status. -->
 
 <!-- Status vocabulary: open (just surfaced) | resolved (user picked authoritative value + corrected the other file) | accepted (user accepted both -- rare; usually means the claim is genuinely ambiguous in-game). When status flips to resolved, the next stitch run can re-evaluate the edge. -->

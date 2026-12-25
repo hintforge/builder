@@ -4,6 +4,13 @@ All notable, user-visible changes to the hintforge builder land here.
 
 ## Unreleased
 
+### Conflict rows carry a tier; pointers reach achievement entries; ingestion waits for the classifier (v139, 2026-12-25)
+
+- **`templates/dependencies.md`** and **`stitch_and_zipper.md`:** the `## Corpus inconsistencies` table has a `tier` column, holding the strictest tier of the passages a row cites. A resolved row is removed; one with no authoritative source stays open with its tier.
+- **`stitch_and_zipper.md`** and **`templates/achievements.md`:** a cross-reference into `achievements.md` is a bare pointer directly under the entry's heading.
+- **`ingestion.md`:** no guide file is written before the spoiler classifier has handed back. A line in `limitations.md` that names gated content carries a tier.
+- **Existing corpora:** no format change. The next stitch run adds the `tier` column to an older conflicts table and the missing achievement pointers.
+
 ### Collectible map: every kind of thing gets its own icon (v138, 2026-12-25)
 
 - **`docs/corpus-format.md`** section 5: `extract_tools/collectible_map.json` names an `icon` for each category and each kind of place, so shape tells the kinds apart and colour backs it up.
